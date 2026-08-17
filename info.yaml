@@ -1,56 +1,52 @@
 # Tiny Tapeout project information
 project:
-  title:        ""      # Project title
-  author:       ""      # Your name
-  discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
-  description:  ""      # One line description of what your project does
-  language:     "Verilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
-  clock_hz:     0       # Clock frequency in Hz (or 0 if not applicable)
+  title:        "6-Digit 7-Segment Clock with Alarm"
+  author:       "Han-Hui Chiu"
+  discord:      ""
+  description:  "A 24-hour digital clock driving six multiplexed 7-segment digits, with a settable alarm and buzzer output"
+  language:     "Verilog"
+  clock_hz:     32768        # 石英錶頻率：32768 = 2^15，一秒剛好是一個 15-bit 計數器數滿
 
-  # How many tiles your design occupies? A single tile is about 167x108 uM.
-  tiles: "1x1"          # Valid values: 1x1, 1x2, 2x2, 3x2, 4x2, 6x2 or 8x2
+  # 設計佔用幾個 tile。實測合成結果約用掉 1 個 tile 的一半，1x1 綽綽有餘。
+  tiles: "1x1"
 
-  # Your top module name must start with "tt_um_". Make it unique by including your github username:
-  top_module:  "tt_um_example"
+  # top module 名稱必須以 tt_um_ 開頭且獨一無二，這裡用了 GitHub 帳號 chiuhanhui-bit
+  # （連字號換成底線，因為 Verilog 識別字不能有連字號）
+  top_module:  "tt_um_chiuhanhui_bit_clock"
 
-  # List your project's source files here.
-  # Source files must be in ./src and you must list each source file separately, one per line.
-  # Don't forget to also update `PROJECT_SOURCES` in test/Makefile.
   source_files:
     - "project.v"
 
-# The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
-# This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
 pinout:
   # Inputs
-  ui[0]: ""
-  ui[1]: ""
-  ui[2]: ""
-  ui[3]: ""
+  ui[0]: "MODE - 切換模式"
+  ui[1]: "UP - 目前欄位 +1"
+  ui[2]: "ALARM_EN - 鬧鐘開關"
+  ui[3]: "STOP - 停止鬧鈴"
   ui[4]: ""
   ui[5]: ""
   ui[6]: ""
   ui[7]: ""
 
   # Outputs
-  uo[0]: ""
-  uo[1]: ""
-  uo[2]: ""
-  uo[3]: ""
-  uo[4]: ""
-  uo[5]: ""
-  uo[6]: ""
-  uo[7]: ""
+  uo[0]: "SEG_A"
+  uo[1]: "SEG_B"
+  uo[2]: "SEG_C"
+  uo[3]: "SEG_D"
+  uo[4]: "SEG_E"
+  uo[5]: "SEG_F"
+  uo[6]: "SEG_G"
+  uo[7]: "SEG_DP"
 
-  # Bidirectional pins
-  uio[0]: ""
-  uio[1]: ""
-  uio[2]: ""
-  uio[3]: ""
-  uio[4]: ""
-  uio[5]: ""
-  uio[6]: ""
-  uio[7]: ""
+  # Bidirectional pins (all used as outputs)
+  uio[0]: "DIGIT0 - 時十位"
+  uio[1]: "DIGIT1 - 時個位"
+  uio[2]: "DIGIT2 - 分十位"
+  uio[3]: "DIGIT3 - 分個位"
+  uio[4]: "DIGIT4 - 秒十位"
+  uio[5]: "DIGIT5 - 秒個位"
+  uio[6]: "ALARM_LED - 鬧鐘已啟用"
+  uio[7]: "BUZZER - 蜂鳴器輸出"
 
 # Do not change!
 yaml_version: 6
